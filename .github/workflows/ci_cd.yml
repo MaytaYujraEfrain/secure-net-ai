@@ -1,0 +1,26 @@
+name: CI Pipeline - Fraud Detection System
+
+# Se activa cuando subes cambios a GitHub
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Bajar código del repositorio
+      uses: actions/checkout@v2
+    
+    - name: 🐍 Configurar Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: '3.9'
+    
+    - name: 📦 Instalar librerías
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: 🧪 Ejecutar Pruebas Automáticas
+      # Esto ejecuta tu script test_model.py para verificar que nada explote
+      run: python test_model.py
